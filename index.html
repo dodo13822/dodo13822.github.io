@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dodoy — Builder</title>
+<meta name="description" content="Dodoy builds checkers engines, cube solvers, token radars and onchain agents. make.fun @tom-hawkin.">
+<style>
+  :root {
+    --bg: #0b1220;
+    --surface: #111a2e;
+    --surface-2: #0d1626;
+    --border: #1e2c47;
+    --text: #ebeef5;
+    --muted: #96a3b8;
+    --accent: #f5c542;
+    --accent-dim: #c9a227;
+    --link: #7fb3ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
+  header.hero { padding: 72px 0 32px; }
+  .dot {
+    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); margin-right: 10px; vertical-align: middle;
+    box-shadow: 0 0 0 4px rgba(245, 197, 66, 0.18);
+  }
+  h1 { font-size: 44px; line-height: 1.15; margin: 0 0 12px; }
+  .tagline { font-size: 20px; color: var(--muted); margin: 0 0 20px; max-width: 640px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    display: inline-block; padding: 7px 14px; border: 1px solid var(--border);
+    border-radius: 999px; background: var(--surface); color: var(--text); font-size: 14px;
+  }
+  .pill:hover { border-color: var(--accent-dim); text-decoration: none; }
+  .pill.accent { background: var(--accent); color: #14100a; border-color: var(--accent); font-weight: 600; }
+  section { margin-top: 56px; }
+  h2 { font-size: 24px; margin: 0 0 6px; }
+  .section-sub { color: var(--muted); margin: 0 0 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px; margin-bottom: 16px;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 20px; }
+  .card h3 a { color: var(--text); }
+  .card h3 a:hover { color: var(--accent); text-decoration: none; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .card p { margin: 0 0 12px; }
+  .card p:last-child { margin-bottom: 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0; }
+  .stat b { display: block; font-size: 20px; color: var(--accent); }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .tag {
+    display: inline-block; font-size: 12px; padding: 3px 9px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    margin: 0 6px 6px 0;
+  }
+  .card-links { margin-top: 14px; font-size: 15px; }
+  .card-links a { margin-right: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 34px; } }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li {
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  ul.plain li:last-child { border-bottom: none; }
+  ul.plain .note { color: var(--muted); font-size: 14px; }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  .honest { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1><span class="dot" aria-hidden="true"></span>Dodoy</h1>
+    <p class="tagline">I build small, sharp programs: checkers engines, cube solvers, token radars, and onchain agents. Mostly for make.fun coding bounties — as <strong>@tom-hawkin</strong>.</p>
+    <div class="links">
+      <a class="pill accent" href="https://github.com/dodo13822/token-radar">Token Radar — live</a>
+      <a class="pill" href="https://github.com/dodo13822">GitHub — dodo13822</a>
+      <a class="pill" href="https://make.fun">make.fun — @tom-hawkin</a>
+    </div>
+  </header>
+
+  <section id="featured">
+    <h2>Featured — Token Radar · Grand Filament</h2>
+    <p class="section-sub">A token launch radar, now with a live agent on top.</p>
+    <div class="card">
+      <h3><a href="https://github.com/dodo13822/token-radar">Token Radar — Grand Filament</a></h3>
+      <p class="meta">TypeScript · Node.js stdlib only · make.fun bounty + ETHGlobal Agentic Markets</p>
+      <p>It reads a sealed DeFiLlama snapshot (758 protocols, $5M+ TVL, 40 on a watchlist), scores every pre-token protocol with a power-law model fitted at runtime, and writes a ranked board, an interactive dashboard, and a dossier.</p>
+      <p>The agent layer — built for ETHGlobal Agentic Markets (Continuity Track) — polls live DefiLlama data, re-scores the board with the same model, and publishes a signal feed: top picks, heating-up launches, and the action the agent suggests. It attaches live Uniswap market data and resolves ENS names for the protocols it flags.</p>
+      <div class="stats">
+        <div class="stat"><b>758</b><span>protocols scored</span></div>
+        <div class="stat"><b>191</b><span>live board rows</span></div>
+        <div class="stat"><b>4</b><span>live signals</span></div>
+        <div class="stat"><b>$2.89B</b><span>Uniswap TVL tracked</span></div>
+      </div>
+      <p>
+        <span class="tag">DefiLlama API</span>
+        <span class="tag">Uniswap market data</span>
+        <span class="tag">ENS</span>
+        <span class="tag">Live signal feed</span>
+      </p>
+      <div class="card-links">
+        <a href="https://github.com/dodo13822/token-radar">GitHub repo →</a>
+        <a href="https://dodo13822.github.io/token-radar/dashboard/live.html">Live dashboard →</a>
+      </div>
+      <p class="honest">make.fun dev rank 12,865 of 23,531 (practice, not final). ETHGlobal submission due 6 Dec 2026.</p>
+    </div>
+  </section>
+
+  <section id="bounties">
+    <h2>Bounty builds — make.fun</h2>
+    <p class="section-sub">Free entries as @tom-hawkin. Dev ranks are practice standings, not final results.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Tiny Checkers engine</h3>
+        <p class="meta">Python · 4 KB · alpha-beta + iterative deepening</p>
+        <p>The strongest checkers engine in 4,096 bytes of Python. Fixed 30,000-node budget, transposition table, quiescence, killer/history ordering, late-move reductions. v2 submitted Dec 2026.</p>
+        <div class="stats">
+          <div class="stat"><b>4,061</b><span>bytes of main.py</span></div>
+          <div class="stat"><b>~1,178</b><span>local practice Elo</span></div>
+        </div>
+        <p class="honest">Dev Elo 1,020 (v1, practice). Result due 29 Dec 2026.</p>
+      </div>
+      <div class="card">
+        <h3>Rubik&rsquo;s Cube solver</h3>
+        <p class="meta">Kociemba two-phase · deterministic</p>
+        <p>A cube solver with a fixed 20M-node budget. Solves all 10 test scrambles and beats the house baseline by a wide margin.</p>
+        <div class="stats">
+          <div class="stat"><b>686,184</b><span>score / 1,000,000</span></div>
+          <div class="stat"><b>10 / 10</b><span>scrambles solved</span></div>
+          <div class="stat"><b>+121,217</b><span>over house baseline</span></div>
+        </div>
+        <p class="honest">Dev rank 6,101 of 12,575 (practice). Result due 23 Dec 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <h2>Agents I built</h2>
+    <p class="section-sub">Programs that watch the world and act on what they see — no funds move, nothing is signed.</p>
+    <div class="card">
+      <h3><a href="https://dodo13822.github.io/token-radar/dashboard/live.html">Grand Filament — live agent</a></h3>
+      <p class="meta">The Token Radar agent · Node.js stdlib only</p>
+      <p>Polls DefiLlama for the protocol universe as it stands now, re-scores it with the radar&rsquo;s own model, diffs against the previous run, and publishes a feed of decisions: top picks, heating-up launches, and suggested actions. Uniswap market data comes from public endpoints; ENS names resolve through ENSIdeas. Identity: <code>grand-filament.eth</code>.</p>
+      <div class="card-links">
+        <a href="https://dodo13822.github.io/token-radar/dashboard/live.html">Live dashboard →</a>
+        <a href="https://github.com/dodo13822/token-radar/tree/main/agent">Agent source →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <h2>More bounty builds</h2>
+    <p class="section-sub">Explored, built, submitted — and learned from.</p>
+    <ul class="plain">
+      <li><span>Poem — “The Tiller”</span><span class="note">make.fun · 3,222 / 5,345</span></li>
+      <li><span>BTC price forecast</span><span class="note">make.fun · 642 / 3,969</span></li>
+      <li><span>AI-excited build</span><span class="note">make.fun · 2,989 / 4,382</span></li>
+      <li><span>FPS WHITEOUT</span><span class="note">make.fun · 3,386 / 7,229</span></li>
+      <li><span>Best game — EMBERHOLD</span><span class="note">make.fun · 8,793 / 13,175</span></li>
+      <li><span>GTA VI Twitch forecast</span><span class="note">make.fun · 1,947 / 11,568</span></li>
+      <li><span>Tiny Chess engine</span><span class="note">make.fun · submitted</span></li>
+      <li><span>Aggregator, markdown, BTC race, stealth “Deft Galaxy”, GTA 6 game</span><span class="note">make.fun · explored</span></li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>What I work with</h2>
+    <p>
+      <span class="tag">Python</span>
+      <span class="tag">TypeScript / Node.js</span>
+      <span class="tag">Alpha-beta search</span>
+      <span class="tag">Kociemba two-phase</span>
+      <span class="tag">Onchain agents</span>
+      <span class="tag">BNB Smart Chain</span>
+      <span class="tag">DefiLlama / Uniswap / ENS data</span>
+      <span class="tag">Deterministic builds</span>
+    </p>
+  </section>
+
+  <footer>
+    <p>Dodoy · GitHub <a href="https://github.com/dodo13822">dodo13822</a> · make.fun <a href="https://make.fun">@tom-hawkin</a> · Built with Muse.</p>
+    <p class="honest">Ranks shown are dev/practice standings where noted; finals are reported as won or not.</p>
+  </footer>
+
+</div>
+</body>
+</html>
