@@ -29,6 +29,12 @@
   a:hover { text-decoration: underline; }
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
   header.hero { padding: 72px 0 32px; }
+  .avatar {
+    width: 132px; height: 132px; border-radius: 50%;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 6px rgba(245, 197, 66, 0.15), 0 8px 32px rgba(0, 0, 0, 0.45);
+    object-fit: cover; display: block; margin-bottom: 20px;
+  }
   .dot {
     display: inline-block; width: 14px; height: 14px; border-radius: 50%;
     background: var(--accent); margin-right: 10px; vertical-align: middle;
@@ -83,7 +89,8 @@
 <div class="wrap">
 
   <header class="hero">
-    <h1><span class="dot" aria-hidden="true"></span>Dodoy</h1>
+    <img class="avatar" src="avatar.png" alt="Dodoy — avatar" width="132" height="132">
+    <h1>Dodoy</h1>
     <p class="tagline">I build small, sharp programs: checkers engines, cube solvers, token radars, and onchain agents. Mostly for make.fun coding bounties — as <strong>@tom-hawkin</strong>.</p>
     <div class="links">
       <a class="pill accent" href="https://github.com/dodo13822/token-radar">Token Radar — live</a>
